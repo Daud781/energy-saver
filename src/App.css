@@ -1,0 +1,191 @@
+/* ================= BASE ================= */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #0f0f0f;
+  color: white;
+  overflow-x: hidden;
+}
+
+.App {
+  width: 100%;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed; /* fixed so it stays on top */
+  top: 0;
+  width: 100%;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20; /* above hero overlay */
+  background: rgba(15, 15, 15, 0.8); /* semi-transparent */
+  backdrop-filter: blur(8px); /* subtle blur for transparency */
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #4da6ff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #1e90ff;
+}
+
+/* ================= SEARCH BAR ================= */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.search-bar input {
+  padding: 7px 12px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-bar button {
+  padding: 7px 12px;
+  border-radius: 20px;
+  border: none;
+  background-color: #4da6ff;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.search-bar button:hover {
+  background-color: #3399ff;
+}
+
+/* ================= HERO IMAGE ================= */
+.hero {
+  height: 100vh;                 
+  background-image: url("/image1.jpg");
+  background-size: cover;        
+  background-position: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero-overlay h1,
+.hero-overlay h2 {
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.hero-overlay h1 {
+  font-size: 52px;
+  margin-bottom: 15px;
+}
+
+.hero-overlay h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  color: #dddddd;
+}
+
+/* ================= SIDE IMAGES ================= */
+.side-images {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 60px 80px;
+  gap: 20px;
+  background-color: #111; /* separate section */
+}
+
+/* Left image: larger */
+.side-images img:first-child {
+  width: 65%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Right image: smaller */
+.side-images img:last-child {
+  width: 30%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.side-images img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.7);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .hero-overlay h1 { font-size: 36px; }
+  .hero-overlay h2 { font-size: 20px; }
+
+  .side-images {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 40px 20px;
+  }
+
+  .side-images img:first-child,
+  .side-images img:last-child {
+    width: 90%;
+  }
+
+  .search-bar {
+    margin-top: 15px;
+    width: 100%;
+  }
+
+  .search-bar input {
+    flex: 1;
+    width: 80%;
+  }
+
+  .search-bar button {
+    width: 20%;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
